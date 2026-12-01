@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Barattolo</title>
+<meta name="description" content="A jar for two: little love notes that fall into your partner's jar.">
+<meta name="theme-color" content="#f4ecdc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div class="top">
+  <span class="brand">barattolo</span>
+  <span class="right">
+    <span class="count" id="count"><i></i><span></span></span>
+    <button class="pill" id="menuBtn" aria-label="Menu">☰</button>
+  </span>
+</div>
+<button class="pill" id="shakeBtn" hidden>↯</button>
+
+<!-- bottom: notes to send, or the pairing card -->
+<div class="panel" id="panel">
+  <div class="hint" id="hint"></div>
+  <div class="paircard" id="pairCard" hidden>
+    <div class="pc-title" data-t="pairCardTitle"></div>
+    <div class="pc-text" data-t="pairCardText"></div>
+    <div class="btnrow"><button class="btn dark" id="pcShow" data-t="showCode"></button><button class="btn" id="pcScan" data-t="scanCode"></button></div>
+  </div>
+  <div class="notes" id="chips">
+    <button class="chip" data-type="love" data-t="note_love"></button>
+    <button class="chip" data-type="think" data-t="note_think"></button>
+    <button class="chip" data-type="luck" data-t="note_luck"></button>
+    <button class="chip" data-type="fight" data-t="note_fight"></button>
+    <button class="chip write" id="writeBtn" data-t="writeByHand"></button>
+  </div>
+</div>
+
+<!-- emptying the jar -->
+<div class="bar2" id="emptyBar" hidden>
+  <div class="hint"><span data-t="emptyHint"></span><br><span data-t="emptyHint2"></span></div>
+  <div class="btnrow"><button class="btn" id="emptyCancel" data-t="cancel"></button><button class="btn dark" id="pourBtn" data-t="pourForMe"></button></div>
+</div>
+
+<!-- the paper: reading, sending, viewing a memory -->
+<div id="reader" hidden>
+  <div class="stage" id="stage">
+    <div class="flyer" id="flyer">
+      <div class="paper" id="paper">
+        <div class="half l">
+          <div class="q"><div class="face front" data-part="tl"></div><div class="face back" data-out="1"></div></div>
+          <div class="flap" id="flapL"><div class="face front" data-part="bl"><div class="shade s2"></div></div><div class="face back" data-out="1"><div class="shade s2"></div></div></div>
+        </div>
+        <div class="half r" id="rHalf">
+          <div class="q"><div class="face front" data-part="tr"><div class="shade s1"></div></div><div class="face back" data-out="1" data-seal="1"><div class="shade s1"></div></div></div>
+          <div class="flap" id="flapR"><div class="face front" data-part="br"><div class="shade s2"></div></div><div class="face back" data-out="1"><div class="shade s2"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="rhint" id="rhint"></div>
+  <button id="putBack"></button>
+</div>
+
+<!-- writing by hand -->
+<div class="screen" id="pad" hidden>
+  <div class="padbar">
+    <button class="ghost" id="padCancel" data-t="cancel"></button>
+    <span class="title" data-t="writeTitle"></span>
+    <button class="send" id="padSend" data-t="send"></button>
+  </div>
+  <div class="padpaper" id="padPaper"><canvas id="padCanvas"></canvas><div class="padempty" id="padEmpty" data-t="writeHere"></div></div>
+  <div class="tools">
+    <div class="row" id="inks"><span class="lbl" data-t="ink"></span></div>
+    <div class="row" id="papers"><span class="lbl" data-t="paperLbl"></span></div>
+    <div class="row actions"><button id="padUndo" data-t="undo"></button><button id="padClear" data-t="clear"></button></div>
+    <div class="padmsg" id="padMsg"></div>
+  </div>
+</div>
+
+<!-- pairing -->
+<div class="screen" id="pairing" hidden>
+  <div class="padbar">
+    <button class="ghost" id="pairCancel" data-t="cancel"></button>
+    <span class="title" data-t="pairTitle"></span>
+    <button class="send" id="pairSave" data-t="save" hidden></button>
+    <span class="spacer" id="pairSpacer"></span>
+  </div>
+  <div class="pairbody">
+    <div class="bigheart" id="pairHeart" hidden>♥</div>
+    <p class="pstatus" id="pairStatus"></p>
+    <p class="pvalid" id="pairValid"></p>
+    <canvas id="qrCanvas" hidden></canvas>
+    <div id="scanBox" hidden><video id="scanVideo" playsinline muted></video></div>
+    <div class="namebox" id="nameBox" hidden>
+      <label for="nameInput" data-t="nameAsk"></label>
+      <input class="textin" id="nameInput" maxlength="24" autocomplete="off" data-tp="namePh">
+    </div>
+  </div>
+</div>
+
+<!-- memories -->
+<div class="screen" id="mem" hidden>
+  <div class="padbar">
+    <button class="ghost" id="memBack" data-t="back" hidden></button>
+    <span class="title" id="memTitle" style="font-family:Georgia,serif;font-style:italic;font-size:21px;font-weight:400"></span>
+    <button class="send" id="memDone" data-t="done"></button>
+  </div>
+  <div class="shelf" id="shelf"></div>
+  <div class="mgrid" id="mgrid" hidden></div>
+</div>
+
+<!-- menu -->
+<div id="menu" hidden>
+  <button id="menuMem" data-t="menuMemories"></button>
+  <button id="menuEmpty" data-t="menuEmpty"></button>
+  <button id="menuPartner"></button>
+  <hr>
+  <button id="menuLang" data-t="menuLang"></button>
+  <button id="menuBackup" data-t="menuBackup"></button>
+  <button id="menuRestore" data-t="menuRestore"></button>
+  <hr>
+  <div class="mfoot">
+    <p data-t="privacy"></p>
+    <div><span data-t="madeBy"></span> · <a href="https://buymeacoffee.com/gionzana" target="_blank" rel="noopener" data-t="coffee"></a></div>
+    <div><span data-t="findMore"></span><a href="https://rb-gith.github.io/" target="_blank" rel="noopener"><b data-t="appsByMe"></b></a></div>
+  </div>
+</div>
+
+<!-- small cards -->
+<div class="sheetbg" id="labelSheet" hidden>
+  <div class="card">
+    <div class="cardbar"><span class="title" data-t="labelTitle"></span><button class="send" id="labelSave" data-t="putOnShelf"></button></div>
+    <input class="textin" id="labelInput" maxlength="20" autocomplete="off" aria-label="Label">
+    <p class="small" id="labelInfo"></p>
+  </div>
+</div>
+
+<div class="sheetbg" id="partnerSheet" hidden>
+  <div class="card">
+    <div class="cardbar"><button class="ghost" id="partnerCancel" data-t="cancel"></button><span class="title" data-t="partnerTitle"></span><button class="send" id="partnerSave" data-t="save"></button></div>
+    <input class="textin" id="partnerName" maxlength="24" autocomplete="off" aria-label="Name">
+    <div class="bottom"><button class="btn danger" id="forgetBtn"></button></div>
+  </div>
+</div>
+
+<div class="sheetbg" id="askSheet" hidden>
+  <div class="card">
+    <p class="msgtext" id="askText"></p>
+    <div class="btnrow"><button class="btn" id="askNo"></button><button class="btn dark" id="askYes"></button></div>
+  </div>
+</div>
+
+<input type="file" id="restoreFile" accept="application/json,.json" hidden>
+<div class="toast" id="toast" hidden></div>
+
+<script src="lang.js"></script>
+<script src="matter.min.js"></script>
+<script src="qrcode.min.js"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>

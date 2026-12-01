@@ -1,0 +1,122 @@
+// All the words in the app, in English and Italian. {name}, {n}, {when} are filled in by the app.
+const LANG = {
+  en: {
+    note_love: 'Love you', note_think: 'Thinking of you', note_luck: 'Good luck', note_fight: 'Fighting!',
+    writeByHand: '✎ Write by hand',
+    newCount: '{n} new', allRead: 'all read',
+    hintClosed: 'Tilt or shake the jar · tap the lid to open it',
+    hintOpen: 'Shake a note out, or pull one up with your finger',
+    hintUnpaired: 'Tilt or shake the jar while it waits',
+    // reading and sending
+    pullEdge: 'Pull the edge open', pullDown: 'Now pull it down', tapFold: 'Tap to fold it back', backInJar: 'it goes back into the jar',
+    foldUp: 'Fold it up', foldOver: 'Now fold it over', flickUp: 'Flick it up to send',
+    putBack: 'Put it back', cancel: 'Cancel',
+    from: 'from {name} · {when}', to: 'to {name} · {when}',
+    sending: 'Sending…', sent: 'Sent to {name} ♥', sendFail: "Couldn't send: check the internet and flick again",
+    arrived1: 'A note fell into your jar', arrivedN: '{n} notes fell into your jar',
+    // writing by hand
+    writeTitle: 'Write by hand', send: 'Send', ink: 'Ink', paperLbl: 'Paper', undo: 'Undo', clear: 'Clear',
+    writeHere: 'Write or draw with your finger', writeFirst: 'Write or draw something first',
+    tooBig: 'This drawing is too big to send. Try fewer or shorter lines.',
+    // pairing
+    pairCardTitle: 'Your jar is waiting for two',
+    pairCardText: 'Pair with your partner, face to face, to send and receive notes.',
+    showCode: 'Show code', scanCode: 'Scan code',
+    pairTitle: 'Pair your phones',
+    pairShow: 'On the other phone, open Barattolo, tap "Scan code" and point the camera here.',
+    pairValid: 'Valid for {time}', pairExpired: 'This code has expired. Make a new one.',
+    pairScan: "Point the camera at the other phone's code.",
+    pairWaiting: 'Saying hello to the other phone…',
+    pairNoAnswer: "The other phone didn't answer. Make a new code and try again.",
+    pairBadCode: "That isn't a Barattolo code, or it has expired.",
+    pairNoCamera: "The camera didn't open. Allow it in Chrome's site settings and try again.",
+    pairNoScanner: "This phone can't scan codes here. Let the other phone scan instead.",
+    pairOffline: 'No internet: pairing needs a connection on both phones.',
+    paired: "You're paired ♥", nameAsk: 'What do you call your partner?', namePh: 'Partner', save: 'Save',
+    partner: 'Partner',
+    // partner sheet
+    partnerTitle: 'Your partner', forget: 'Forget {name}',
+    forgetAsk: "Forget {name}? Your jar and Memories stay on this phone. {name}'s jar will say it's no longer paired.",
+    forgetOk: 'Forget', forgotten: 'Unpaired',
+    unpairedBy: '{name} unpaired the jar. Your notes and Memories stay here.', ok: 'OK',
+    // menu
+    menuMemories: 'Memories', menuEmpty: 'Empty the jar', menuPair: 'Pair with your partner', menuPartner: 'Partner: {name}',
+    menuLang: 'Italiano', menuBackup: 'Save a backup', menuRestore: 'Restore a backup',
+    privacy: 'Notes are locked on your phone and wait up to 12 hours in a free public mailbox (ntfy.sh) until the other jar is opened. No account, no tracking.',
+    madeBy: 'made by gionzana', coffee: '☕ buy me a coffee', findMore: 'find more ', appsByMe: 'apps by me',
+    // emptying
+    emptyHint: 'Drag sideways to tip the jar.', emptyHint2: 'Read notes pour into the little jar; new ones stay.',
+    pourForMe: 'Pour for me', nothingToKeep: 'Nothing to keep yet', onlyRead: 'Only read notes go to Memories',
+    labelTitle: 'Label your little jar', putOnShelf: 'Put on shelf',
+    labelInfo: '{n} read notes inside. New notes stay in the big jar.', labelInfo1: '1 read note inside. New notes stay in the big jar.',
+    onShelf: 'On your Memories shelf', menuMem: 'Menu → Memories',
+    // memories
+    memTitle: 'Memories', done: 'Done', back: '← Shelf',
+    memEmpty: 'Your shelf is empty. Use "Empty the jar" to keep your read notes here.',
+    notesN: '{n} notes', notes1: '1 note',
+    // backup
+    restoreAsk: 'Replace the notes in your jar and your Memories with this backup?', restoreOk: 'Replace',
+    restored: 'Backup restored', badBackup: "That file isn't a Barattolo backup.", saveFail: "Couldn't save on this phone",
+    noReadable: 'This note could not be read'
+  },
+  it: {
+    note_love: 'Ti amo', note_think: 'Ti penso', note_luck: 'In bocca al lupo', note_fight: 'Forza!',
+    writeByHand: '✎ Scrivi a mano',
+    newCount: '{n} nuovi', allRead: 'tutti letti',
+    hintClosed: 'Inclina o scuoti il barattolo · tocca il coperchio per aprirlo',
+    hintOpen: 'Fai uscire un biglietto scuotendo, o tiralo su con il dito',
+    hintUnpaired: 'Inclina o scuoti il barattolo mentre aspetta',
+    pullEdge: 'Tira il bordo per aprire', pullDown: 'Ora tira verso il basso', tapFold: 'Tocca per ripiegarlo', backInJar: 'torna nel barattolo',
+    foldUp: 'Piegalo verso l\'alto', foldOver: 'Ora piegalo di lato', flickUp: 'Lancialo verso l\'alto per inviarlo',
+    putBack: 'Rimettilo dentro', cancel: 'Annulla',
+    from: 'da {name} · {when}', to: 'per {name} · {when}',
+    sending: 'Invio…', sent: 'Inviato a {name} ♥', sendFail: 'Invio non riuscito: controlla internet e lancialo di nuovo',
+    arrived1: 'Un biglietto è caduto nel barattolo', arrivedN: '{n} biglietti sono caduti nel barattolo',
+    writeTitle: 'Scrivi a mano', send: 'Invia', ink: 'Inchiostro', paperLbl: 'Carta', undo: 'Annulla tratto', clear: 'Cancella',
+    writeHere: 'Scrivi o disegna con il dito', writeFirst: 'Prima scrivi o disegna qualcosa',
+    tooBig: 'Questo disegno è troppo grande da inviare. Prova con meno tratti o più corti.',
+    pairCardTitle: 'Il tuo barattolo aspetta di essere in due',
+    pairCardText: 'Abbinalo a quello del tuo partner, uno di fronte all\'altro, per inviare e ricevere biglietti.',
+    showCode: 'Mostra codice', scanCode: 'Scansiona codice',
+    pairTitle: 'Abbina i telefoni',
+    pairShow: 'Sull\'altro telefono apri Barattolo, tocca "Scansiona codice" e inquadra qui.',
+    pairValid: 'Valido per {time}', pairExpired: 'Questo codice è scaduto. Creane uno nuovo.',
+    pairScan: 'Inquadra il codice sull\'altro telefono.',
+    pairWaiting: 'Saluto l\'altro telefono…',
+    pairNoAnswer: 'L\'altro telefono non ha risposto. Crea un nuovo codice e riprova.',
+    pairBadCode: 'Questo non è un codice di Barattolo, oppure è scaduto.',
+    pairNoCamera: 'La fotocamera non si è aperta. Consentila nelle impostazioni del sito in Chrome e riprova.',
+    pairNoScanner: 'Questo telefono qui non riesce a leggere i codici. Fai scansionare l\'altro telefono.',
+    pairOffline: 'Niente internet: per abbinare serve la connessione su entrambi i telefoni.',
+    paired: 'Siete abbinati ♥', nameAsk: 'Come chiami il tuo partner?', namePh: 'Partner', save: 'Salva',
+    partner: 'Partner',
+    partnerTitle: 'Il tuo partner', forget: 'Dimentica {name}',
+    forgetAsk: 'Dimenticare {name}? Il barattolo e i Ricordi restano su questo telefono. Il barattolo di {name} dirà che non siete più abbinati.',
+    forgetOk: 'Dimentica', forgotten: 'Abbinamento tolto',
+    unpairedBy: '{name} ha tolto l\'abbinamento. I tuoi biglietti e i Ricordi restano qui.', ok: 'OK',
+    menuMemories: 'Ricordi', menuEmpty: 'Svuota il barattolo', menuPair: 'Abbina al tuo partner', menuPartner: 'Partner: {name}',
+    menuLang: 'English', menuBackup: 'Salva un backup', menuRestore: 'Ripristina un backup',
+    privacy: 'I biglietti sono chiusi a chiave sul telefono e aspettano fino a 12 ore in una casella pubblica gratuita (ntfy.sh), finché l\'altro barattolo viene aperto. Nessun account, nessun tracciamento.',
+    madeBy: 'creata da gionzana', coffee: '☕ offrimi un caffè', findMore: 'trova altre ', appsByMe: 'mie app',
+    emptyHint: 'Trascina di lato per inclinare il barattolo.', emptyHint2: 'I biglietti letti finiscono nel barattolino; i nuovi restano.',
+    pourForMe: 'Versa tu', nothingToKeep: 'Ancora niente da conservare', onlyRead: 'Nei Ricordi vanno solo i biglietti letti',
+    labelTitle: 'Dai un nome al barattolino', putOnShelf: 'Metti sulla mensola',
+    labelInfo: 'Dentro ci sono {n} biglietti letti. I nuovi restano nel barattolo grande.', labelInfo1: 'Dentro c\'è 1 biglietto letto. I nuovi restano nel barattolo grande.',
+    onShelf: 'Sulla mensola dei Ricordi', menuMem: 'Menu → Ricordi',
+    memTitle: 'Ricordi', done: 'Fatto', back: '← Mensola',
+    memEmpty: 'La mensola è vuota. Usa "Svuota il barattolo" per conservare qui i biglietti letti.',
+    notesN: '{n} biglietti', notes1: '1 biglietto',
+    restoreAsk: 'Sostituire i biglietti nel barattolo e i Ricordi con questo backup?', restoreOk: 'Sostituisci',
+    restored: 'Backup ripristinato', badBackup: 'Questo file non è un backup di Barattolo.', saveFail: 'Non riesco a salvare su questo telefono',
+    noReadable: 'Questo biglietto non si può leggere'
+  }
+};
+const DAYS = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], it: ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'] };
+const MONTHS = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  it: ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic']
+};
+const MONTHS_LONG = {
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  it: ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre']
+};
